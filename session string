@@ -1,0 +1,16 @@
+import asyncio
+from telethon import TelegramClient
+
+API_ID = 34369519
+API_HASH = "d0976f1a3a79e03bedaaef7377dda175"
+
+async def main():
+    client = TelegramClient("my_account", API_ID, API_HASH)
+    await client.start()
+    session_string = client.session.save()
+    print("\n" + "="*50)
+    print(session_string)
+    print("="*50 + "\n")
+    await client.disconnect()
+
+asyncio.run(main())
